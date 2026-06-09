@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuoco Restaurant | Bold Flavors, Fiery Passion</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Global Reset & Theme Variables */
+        :root {
+            --bg-dark: #0f0f12;
+            --bg-card: #18181c;
+            --primary: #ff5722;
+            --primary-hover: #e64a19;
+            --text-light: #ffffff;
+            --text-muted: #a0a0a8;
+            --accent: #ffb300;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 15, 18, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 87, 34, 0.1);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .cta-btn {
+            background: var(--primary);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .cta-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            min-height: 600px;
+            background: linear-gradient(rgba(15, 15, 18, 0.6), rgba(15, 15, 18, 0.95)), 
+                        url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1469&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(255, 87, 34, 0.4);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Section Global Styles */
+        section {
+            padding: 6rem 2rem 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: var(--primary);
+            bottom: -10px;
+            left: 25%;
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            margin-top: 15px;
+        }
+
+        /* Menu Section Structure */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 87, 34, 0.2);
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 87, 34, 0.3);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 87, 34, 0.3);
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+            gap: 10px;
+        }
+
+        .menu-item-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .menu-item-price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        .menu-item-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .order-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+
+        .add-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Booking / Reservation Form */
+        .reservation {
+            background: linear-gradient(rgba(24, 24, 28, 0.9), rgba(24, 24, 28, 0.95)),
+                        url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1374&auto=format&fit=crop') center/cover no-repeat;
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .booking-form {
+            max-width: 700px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            background: rgba(15, 15, 18, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            grid-column: span 2;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Footer */
+        footer {
+            background: #08080a;
+            padding: 4rem 2rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 23, 0.05);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 2px;
+            background: var(--primary);
+            bottom: -8px;
+            left: 0;
+        }
+
+        .footer-col p, .footer-col li {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            list-style: none;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links, .navbar .cta-btn {
+                display: none;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width, .submit-btn {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-fire"></i> Fuoco
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reservation">Reservations</a></li>
+                <li><a href="#about">Our Story</a></li>
+            </ul>
+            <a href="#reservation" class="cta-btn">Book Table</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Experience Bold, <span>Fiery Flavors</span></h1>
+            <p>Welcome to Fuoco. From hand-crafted burgers and overloaded meatboxes to artisanal pizzas, we combine fresh ingredients with blistering passion.</p>
+            <a href="#menu" class="cta-btn" style="padding: 0.8rem 2.5rem; font-size: 1.1rem;">Explore Our Menu</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <div class="section-title">
+            <h2>The Fuoco Menu</h2>
+            <p>Hand-picked, flavor-packed options engineered to satisfy your heaviest cravings.</p>
+        </div>
+
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="filterMenu('all')">All Items</button>
+            <button class="tab-btn" onclick="filterMenu('appetizers')">Appetizers</button>
+            <button class="tab-btn" onclick="filterMenu('meatbox')">Meatbox</button>
+            <button class="tab-btn" onclick="filterMenu('burger')">Burgers</button>
+            <button class="tab-btn" onclick="filterMenu('pizza')">Pizzas</button>
+            <button class="tab-btn" onclick="filterMenu('rice-combo')">Rice & Combos</button>
+        </div>
+
+        <div class="menu-grid" id="menu-container">
+            <!-- Items are injected dynamically by JavaScript below -->
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation">
+        <div class="reservation">
+            <div class="section-title">
+                <h2>Secure Your Table</h2>
+                <p>Skip the wait lines. Book your dynamic dining experience right now.</p>
+            </div>
+
+            <form class="booking-form" onsubmit="event.preventDefault(); alert('Reservation Requested! We\'ll send an SMS confirmation shortly.');">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="017XXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="time">Time Slot</label>
+                    <select id="time" required>
+                        <option value="">Select Time</option>
+                        <option value="12pm">12:00 PM - 2:00 PM</option>
+                        <option value="2pm">2:00 PM - 4:00 PM</option>
+                        <option value="6pm">6:00 PM - 8:00 PM</option>
+                        <option value="8pm">8:00 PM - 10:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Number of Guests</label>
+                    <select id="guests" required>
+                        <option value="2">2 People</option>
+                        <option value="4">4 People</option>
+                        <option value="6">6 People</option>
+                        <option value="8">8+ People</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="branch">Select Branch</label>
+                    <select id="branch" required>
+                        <option value="uttara">Uttara Branch</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label for="notes">Special Requests / Dietary Notes</label>
+                    <textarea id="notes" rows="4" placeholder="Any birthdays, food allergies, or high-chair requirements?"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Confirm Reservation</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- About Section / Story -->
+    <section id="about" style="margin-bottom: 6rem;">
+        <div class="section-title">
+            <h2>Our Fire Story</h2>
+            <p>Fueled by culinary passion and premium ingredients.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; align-items: center;">
+            <div>
+                <h3 style="font-size: 1.8rem; margin-bottom: 1rem; color: var(--primary);">Taste The Intensity</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">At Fuoco, we think dining out should be an event. We design dishes that deliver explicit flavor punches, focusing on rich texture, distinct spice paths, and incredibly generous portions.</p>
+                <p style="color: var(--text-muted);">From signature melted cheese configurations to slow-rendered house meats, our kitchen operates on one simple law: never offer ordinary profiles.</p>
+            </div>
+            <div style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1374&auto=format&fit=crop" alt="Kitchen fire cooking" style="width: 100%; display: block;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem;">
+                    <i class="fa-solid fa-fire"></i> Fuoco
+                </div>
+                <p>Bringing premium street-style and gourmet fusion profiles right to your table.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Our Location</h3>
+                <p><i class="fa-solid fa-location-dot" style="color: var(--primary); margin-right: 8px;"></i> Uttara, Dhaka, Bangladesh</p>
+                <p><i class="fa-solid fa-phone" style="color: var(--primary); margin-right: 8px;"></i> +880 1XXX-XXXXXX</p>
+                <p><i class="fa-solid fa-envelope" style="color: var(--primary); margin-right: 8px;"></i> info@fuocobd.com</p>
+            </div>
+            <div class="footer-col">
+                <h3>Hours of Operation</h3>
+                <p><strong>Everyday:</strong> 12:00 PM - 11:00 PM</p>
+                <p><strong>Kitchen Close:</strong> 10:30 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Fuoco Restaurant. All Rights Reserved. Conceptualized with passion.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Handling Menu Logic -->
+    <script>
+        // Real raw menu data mapped cleanly from the provided URL
+        const menuData = [
+            // Appetizers
+            { name: "BBQ Wings 8 pcs", price: "330.00৳", category: "appetizers", desc: "Crispy chicken wings tossed in rich, smoky BBQ sauce." },
+            { name: "Chicken Cheese Ball", price: "220.00৳", category: "appetizers", desc: "Golden fried treats packed with minced chicken and gooey melted cheese." },
+            { name: "Bang Bang Wings 8pcs", price: "341.00৳", category: "appetizers", desc: "Zesty, creamy, spicy wings styled to kickstart your palate." },
+            { name: "Cheese Puff Corn Dog", price: "229.00৳", category: "appetizers", desc: "Perfect street crunch with a massive pull of savory cheese." },
+            { name: "Naga Drumstick", price: "220.00৳", category: "appetizers", desc: "Crispy fried drumsticks dusted with intense, fragrant Naga chili." },
+            { name: "Hot Fries", price: "126.00৳", category: "appetizers", desc: "Perfectly seasoned, fresh cut, and served blistering hot." },
+            { name: "Naga Wings 8pcs", price: "320.00৳", category: "appetizers", desc: "Fiery chicken wings coated in our legendary house-crafted Naga glazing." },
+            { name: "Chicken Lollipop 6pcs", price: "241.00৳", category: "appetizers", desc: "Classic crisp chicken lollipops paired with a savory dipping sauce." },
+            { name: "Chicken Strips", price: "231.00৳", category: "appetizers", desc: "Tender, juicy strips of premium chicken breast breaded and fried golden." },
+            { name: "Hand Crafted Wedges", price: "126.00৳", category: "appetizers", desc: "Thick-cut potato wedges, crisp outside and fluffy inside." },
+            
+            // Meatboxes
+            { name: "Meat Ball Box", price: "394.00৳", category: "meatbox", desc: "Loaded with seasoned meatballs, fries, and signature secret sauces." },
+            { name: "Classic Meatbox", price: "300.00৳", category: "meatbox", desc: "The ultimate layering of crisp fries, succulent chicken chunks, and house mayo." },
+            { name: "BBQ Meatbox", price: "350.00৳", category: "meatbox", desc: "Classic base doused heavily with sweet and smoky BBQ sauce infusions." },
+            { name: "Cheese Overload", price: "372.00৳", category: "meatbox", desc: "A heavy crusting of premium melted mozzarella locking in layers of pure meat." },
+            { name: "Naga Bomb", price: "330.00৳", category: "meatbox", desc: "Caution: Highly explosive spice profiles layer this iconic Naga-sauced box." },
+            { name: "Fuoco Special Meatbox", price: "415.00৳", category: "meatbox", desc: "Our premium flagship configuration stacked with double meats and custom dressings." },
+
+            // Burgers
+            { name: "Chicken With Cheese", price: "231.00৳", category: "burger", desc: "Juicy chicken patty paired with classic cheddar, lettuce, and pickles." },
+            { name: "Chicken Big Bite", price: "315.00৳", category: "burger", desc: "Double the meat mass, double the satisfaction. Engineered for real hunger." },
+            { name: "Sausage Delight Burger", price: "273.00৳", category: "burger", desc: "Smoked sausage slices layered perfectly over a toasted savory core bun." },
+            { name: "Beef & Bacon Burger", price: "294.00৳", category: "burger", desc: "Premium ground beef smash patty joined by crispy, smoky bacon slices." },
+            { name: "Beef Cheese Burger", price: "252.00৳", category: "burger", desc: "Flawless classic featuring charred beef and beautifully melted cheese layers." },
+
+            // Pizzas
+            { name: "Sausage Tausage Pizza", price: "551.00৳ - 740.00৳", category: "pizza", desc: "Bursting with premium sliced sausage circles and dense mozzarella sheets." },
+            { name: "Chicken Dynamite Pizza", price: "561.00৳ - 750.00৳", category: "pizza", desc: "Topped with explosive spicy chicken bits and custom hot drizzle lines." },
+            { name: "BBQ Blast Pizza", price: "572.00৳ - 761.00৳", category: "pizza", desc: "Sweet, tangy BBQ pulled chicken layout layered with sweet onions." },
+            { name: "Meat Lovers Pizza", price: "582.00৳ - 750.00৳", category: "pizza", desc: "Loaded to the absolute edge with beef smash chunks, chicken, and sausage." },
+            { name: "Fuoco Special Pizza", price: "792.00৳ - 992.00৳", category: "pizza", desc: "The ultimate chef creation boasting premium stuffed crusting and maximum toppings." },
+            { name: "Hot Mexicana Pizza", price: "593.00৳ - 782.00৳", category: "pizza", desc: "Spiced beef bases layered with jalapeños, onions, and capsicum punches." },
+
+            // Rice & Combos
+            { name: "Cheesy Steak Platter", price: "357.00৳", category: "rice-combo", desc: "Premium seasoned steak strips on a bed of rice topped with rich cheese liquid." },
+            { name: "Tandoori Platter", price: "325.00৳", category: "rice-combo", desc: "Smoky tandoori chicken chunks served with flavored aromatic rice." },
+            { name: "Butterfly Platter", price: "325.00৳", category: "rice-combo", desc: "Golden fried butterfly prawns served over hot fried savory rice." },
+            { name: "Cream Steak Platter", price: "355.00৳", category: "rice-combo", desc: "Velvety, rich cream sauce layered gracefully over seasoned steak carvings." },
+            { name: "Rice To Meet You", price: "262.00৳", category: "rice-combo", desc: "Classic essential rice bowl mixed with crisp chicken bites and house sides." },
+            { name: "Hungry Pro Max Combo", price: "304.00৳", category: "rice-combo", desc: "High-value combination designed to fill you up on a budget." },
+            { name: "Pure Bachelor Combo", price: "357.00৳", category: "rice-combo", desc: "No-fuss arrangement of our best-selling burger, fries, and clean drink." },
+            { name: "Set The Perfect Date", price: "911.00৳", category: "rice-combo", desc: "Elegant pairing setup for two containing a mix of mains, appetizers, and sweets." },
+            { name: "Family Combo Package", price: "1,416.00৳", category: "rice-combo", desc: "Massive spread featuring full pizza configurations, heavy wings, and dynamic sides." },
+            { name: "Meat Box Mania", price: "1,397.00৳", category: "rice-combo", desc: "Three assorted flagship mini-meatboxes compiled into a master sharing tray." }
+        ];
+
+        function renderMenu(items) {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = '';
+            
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `menu-card`;
+                card.innerHTML = `
+                    <div>
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">${item.name}</span>
+                            <span class="menu-item-price">${item.price}</span>
+                        </div>
+                        <p class="menu-item-desc">${item.desc}</p>
+                    </div>
+                    <div class="order-action">
+                        <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-solid fa-circle-check" style="color: #4caf50;"></i> Available</span>
+                        <button class="add-btn" onclick="alert('${item.name} added to simulation cart!')">Add to Cart</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterMenu(category) {
+            // Update Active Tab Styling
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if(category === 'all') {
+                renderMenu(menuData);
+            } else {
+                const filtered = menuData.filter(item => item.category === category);
+                renderMenu(filtered);
+            }
+        }
+
+        // Initialize the website view by rendering all items
+        window.onload = () => {
+            renderMenu(menuData);
+            // Set dynamic minimum date to today for booking
+            document.getElementById('date').min = new Date().toISOString().split("T")[0];
+        };
+
+        // Scroll highlight navigation helper
+        window.addEventListener('scroll', () => {
+            let scrollPos = window.scrollY + 150;
+            const sections = document.querySelectorAll('section');
+            const links = document.querySelectorAll('.nav-links a');
+            
+            sections.forEach(section => {
+                if(scrollPos >= section.offsetTop && scrollPos < (section.offsetTop + section.offsetHeight)) {
+                    links.forEach(link => {
+                        link.classList.remove('active');
+                        if(section.getAttribute('id') === link.getAttribute('href').substring(1)) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
